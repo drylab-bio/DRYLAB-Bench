@@ -53,9 +53,11 @@ weights, FoldX, ToxinPred3, or BDT artifacts.
 
 ## Not included
 
-- **ProteinGym / ViroGym raw DMS data**: ProteinGym is MIT and is downloaded
-  by the bootstrap helper; ViroGym currently has no explicit upstream license
-  and is never redistributed. Users must obtain each dataset from upstream.
+- **ProteinGym / ViroGym raw DMS data**: ProteinGym (MIT,
+  https://github.com/OATML-Markslab/ProteinGym) is downloaded by the bootstrap
+  helper; ViroGym (https://github.com/GSK-AI/viroGym) currently has no explicit
+  upstream license and is never redistributed. Users must obtain each dataset
+  from upstream.
 - **ESM-1v / ESM-2 weights**: downloaded from Hugging Face; not redistributed.
 - **EVE TP53 predictions**: obtained from evemodel.org by the existing
   downloader; not redistributed.

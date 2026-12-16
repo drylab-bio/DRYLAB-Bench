@@ -70,10 +70,12 @@ AlphaMissense/UniProt FASTA) has its own notice:
 
 ### ViroGym
 
+- Source: GSK-AI/viroGym, https://github.com/GSK-AI/viroGym
 - The current upstream repository has **no explicit license** in its GitHub
   metadata. Raw ViroGym data is therefore not redistributed in the evidence
-  bundle. Users must obtain it from the upstream project and comply with its
-  terms.
+  bundle. Users must obtain it from the upstream project (expected layout:
+  `data/ViroGym/DMS/benchmark.csv` plus `DMS/cleaned_benchmark/*.csv`) and
+  comply with its terms.
 
 ### ToxinPred3 trees
 

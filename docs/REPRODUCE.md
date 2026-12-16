@@ -63,7 +63,8 @@ Read [BDT_LEAKAGE.md](BDT_LEAKAGE.md) before using the oracle.
 ### External data and weights
 
 Follow [SETUP.md](SETUP.md) for ProteinGym, ViroGym, ESM/EVE weights, MMseqs,
-ToxinPred3, and FoldX. ViroGym and FoldX have their own upstream terms.
+ToxinPred3, and FoldX. ProteinGym is MIT; ViroGym
+(<https://github.com/GSK-AI/viroGym>) and FoldX have their own upstream terms.
 
 ## 3. Verify the installation
 

@@ -20,7 +20,12 @@ python scripts/bootstrap_assets.py --profile recompute \
 
 AlphaMissense and the Swiss-Prot FASTA are optional/large; see
 [RECOMPUTE.md](RECOMPUTE.md). The source bundle does not contain ProteinGym or
-ViroGym raw DMS data; obtain those from their upstream projects.
+ViroGym raw DMS data; obtain those from their upstream projects:
+
+- ProteinGym (MIT): <https://github.com/OATML-Markslab/ProteinGym>
+- ViroGym (no explicit upstream license): <https://github.com/GSK-AI/viroGym>;
+  clone into `data/ViroGym/` (expected layout `data/ViroGym/DMS/benchmark.csv`
+  plus `data/ViroGym/DMS/cleaned_benchmark/*.csv`).
 
 ## 2. Add the DMS assay
 
@@ -32,7 +37,8 @@ ViroGym raw DMS data; obtain those from their upstream projects.
 - If the assay's residue numbering differs from the protein sequence, set
   `residue_offset` or `residue_map`.
 
-The benchmark does not redistribute ViroGym; follow its upstream terms.
+The benchmark does not redistribute ViroGym; follow its upstream terms at
+<https://github.com/GSK-AI/viroGym>.
 
 ## 3. Add the scenario block
 

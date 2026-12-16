@@ -15,4 +15,5 @@
 | [RECOMPUTE_SOURCES_NOTICES.md](RECOMPUTE_SOURCES_NOTICES.md) | Licenses and exclusions for recompute source inputs |
 
 The public repository contains documentation only. The runnable benchmark,
-scenario pack, and evidence live in the gated bundle.
+scenario pack, and evidence live in the gated bundle. The landing page is also
+available in Chinese: [README.zh-CN.md](../README.zh-CN.md).

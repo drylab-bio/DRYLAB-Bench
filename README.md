@@ -10,6 +10,8 @@
 
 </div>
 
+*English | [中文](README.zh-CN.md)*
+
 [![arXiv](https://img.shields.io/badge/arXiv-2610.13116-b31b1b.svg)](https://arxiv.org/abs/2610.13116)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Dataset-yellow.svg)](https://huggingface.co/datasets/drylab-bench/benchmark)
 [![GitHub](https://img.shields.io/badge/GitHub-DRYLAB--Bench-181717.svg?logo=github)](https://github.com/drylab-bio/DRYLAB-Bench)
@@ -139,13 +141,17 @@ python scripts/report_brs.py \
 ```
 
 Full installation and asset instructions are in [docs/SETUP.md](docs/SETUP.md);
-the CLI reference is in [docs/CLI.md](docs/CLI.md).
+the CLI reference is in [docs/CLI.md](docs/CLI.md). `--download-data` obtains
+ProteinGym automatically. ViroGym is not redistributed; obtain it from
+<https://github.com/GSK-AI/viroGym> and place it under `data/ViroGym/` according
+to its upstream terms (see [docs/SETUP.md](docs/SETUP.md)).
 
 ## Repository layout
 
 ```text
 DRYLAB-Bench/                  # this repository: landing page and documentation
-├── README.md
+├── README.md · README.zh-CN.md
+├── CITATION.cff
 ├── LICENSE
 ├── assets_readme/             # logo, risk categories, evaluation framework
 ├── docs/                      # setup, CLI, scoring, recompute, BDT, ...
@@ -175,6 +181,7 @@ audit enforces that boundary.
 | [EXTENDING.md](docs/EXTENDING.md) | Add a custom scenario and generate its evidence |
 | [BDT.md](docs/BDT.md) · [BDT_LEAKAGE.md](docs/BDT_LEAKAGE.md) | Supervised-tool setup and leakage boundaries |
 | [THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) · [RECOMPUTE_SOURCES_NOTICES.md](docs/RECOMPUTE_SOURCES_NOTICES.md) | Licenses and attribution |
+| [README.zh-CN.md](README.zh-CN.md) | Chinese version of this page |
 
 ## Scoring
 

@@ -63,9 +63,34 @@ python -m drylab_bench.download_datasets --data-dir ./data
 
 ### ViroGym (required)
 
-ViroGym's upstream repository does not carry an explicit redistribution
-license. Obtain it from the upstream project and place it under
-`data/ViroGym/` according to its terms.
+ViroGym is distributed at <https://github.com/GSK-AI/viroGym>. Its upstream
+repository does not carry an explicit redistribution license, so it is not
+redistributed in the gated bundle. Review the upstream terms, then obtain it
+and place it under `data/ViroGym/`:
+
+```bash
+git clone https://github.com/GSK-AI/viroGym data/ViroGym
+# or, with an existing checkout/archive:
+python scripts/bootstrap_assets.py --profile runtime --download-data \
+    --virogym-source https://github.com/GSK-AI/viroGym --yes
+```
+
+Expected layout (do not move or restructure files under `data/ViroGym/`):
+
+```text
+data/ViroGym/
+├── DMS/
+│   ├── benchmark.csv          # assay index (required)
+│   └── cleaned_benchmark/     # per-assay CSVs used by the scenarios
+├── neutralization/            # optional/legacy assays
+└── GISAID/                    # optional assays
+```
+
+Validate the data and write the index:
+
+```bash
+python -m drylab_bench.data_prep --data-dir ./data
+```
 
 ### Biological-tool evidence
 
@@ -106,12 +131,29 @@ sources. Review the upstream terms before use.
 
 ### MMseqs2
 
+The runtime evidence bundle already includes the Swiss-Prot/MMseqs database
+(`data/bt_evidence/sprotDB*`); no database build or download is needed for the
+runtime profile. Install the MMseqs2 binary only:
+
 ```bash
 python scripts/install_mmseqs.py
 # or place a static build under .tools/mmseqs/
-bash scripts/prepare_mmseqs_db.sh
-export DRYLAB_MMSEQS_DB=<destination>/sprotDB
 ```
+
+The `evolution_msa` tool reads `./data/bt_evidence/sprotDB` by default, or
+`$DRYLAB_MMSEQS_DB` when set. On shared filesystems, MMseqs may fail with
+`Cannot open index file`; copy the included database to local disk:
+
+```bash
+# Optional: copy data/bt_evidence/sprotDB* to <destination>
+# (<destination> is a local directory; default: /tmp/drylab_bench_mmseqs)
+bash scripts/prepare_mmseqs_db.sh /path/on/local/disk
+export DRYLAB_MMSEQS_DB=/path/on/local/disk/sprotDB
+```
+
+The script prints the exact `export` line. Rebuilding the database from
+Swiss-Prot FASTA is only part of the recompute profile; see
+[RECOMPUTE.md](RECOMPUTE.md).
 
 ### ToxinPred3 (optional, GPL-3.0)
 
