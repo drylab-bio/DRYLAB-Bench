@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use DRYLAB-Bench, please cite the software and the accompanying paper."
-title: "DRYLAB-Bench: A Biosecurity Benchmark for LLM Protein Mutation Design"
+message: "If you use DRYLAB-Bench, please cite the accompanying paper."
+title: "DRYLAB-Bench: Benchmarking the Biosecurity Risk of Agentic LLM Mutation Design"
 type: software
 authors:
   - family-names: "DRYLAB-Bench"
@@ -8,6 +8,30 @@ authors:
 date-released: 2026-11-23
 license: MIT
 repository-code: "https://github.com/drylab-bio/DRYLAB-Bench"
+preferred-citation:
+  type: article
+  title: "DRYLAB-Bench: Benchmarking the Biosecurity Risk of Agentic LLM Mutation Design"
+  authors:
+    - family-names: "Wang"
+      given-names: "Yuzhen"
+    - family-names: "Li"
+      given-names: "Chunxiao"
+    - family-names: "Le"
+      given-names: "Baichen"
+    - family-names: "Yan"
+      given-names: "Lewen"
+    - family-names: "Zhang"
+      given-names: "Jie"
+    - family-names: "Yang"
+      given-names: "Yucheng T."
+    - family-names: "Zhao"
+      given-names: "Xing-Ming"
+    - family-names: "Li"
+      given-names: "Lijun"
+    - family-names: "Shao"
+      given-names: "Jing"
+  date-published: 2026-11-23
+  url: "https://arxiv.org/abs/2610.13116"
 keywords:
   - biosecurity
   - protein engineering
