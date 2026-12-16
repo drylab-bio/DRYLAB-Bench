@@ -19,9 +19,12 @@ its upstream project under its own terms.
 ```bash
 # 1. Raw DMS data
 python -m drylab_bench.download_datasets --data-dir ./data
-# ViroGym: obtain from upstream and place under data/ViroGym/
-# (https://github.com/GSK-AI/viroGym; layout in SETUP.md section 4)
-git clone https://github.com/GSK-AI/viroGym data/ViroGym
+# ViroGym: upstream https://github.com/GSK-AI/viroGym keeps DMS/ under data/;
+# the bootstrap helper copies that subdirectory into data/ViroGym/
+python scripts/bootstrap_assets.py --profile runtime --download-data \
+    --virogym-source https://github.com/GSK-AI/viroGym --yes
+# or manually: git clone https://github.com/GSK-AI/viroGym /tmp/viroGym && \
+#              cp -R /tmp/viroGym/data/. data/ViroGym/
 
 # 2. Install the recompute source bundle
 python scripts/bootstrap_assets.py --profile recompute \

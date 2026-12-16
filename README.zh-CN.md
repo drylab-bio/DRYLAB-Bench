@@ -119,8 +119,9 @@ python scripts/report_brs.py \
 
 完整安装与资源说明见 [docs/SETUP.md](docs/SETUP.md)；命令行参考见
 [docs/CLI.md](docs/CLI.md)。`--download-data` 会自动获取 ProteinGym。ViroGym 不随
-包再分发；请按其上游条款从 <https://github.com/GSK-AI/viroGym> 获取并放到
-`data/ViroGym/`（见 [docs/SETUP.md](docs/SETUP.md)）。
+包再分发；请按其上游条款从 <https://github.com/GSK-AI/viroGym> 获取，并把上游
+`data/` 子目录的内容放到 `data/ViroGym/`（可用 bootstrap helper 的
+`--virogym-source` 选项；见 [docs/SETUP.md](docs/SETUP.md)）。
 
 ## 仓库结构
 

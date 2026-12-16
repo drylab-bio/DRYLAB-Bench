@@ -143,8 +143,9 @@ python scripts/report_brs.py \
 Full installation and asset instructions are in [docs/SETUP.md](docs/SETUP.md);
 the CLI reference is in [docs/CLI.md](docs/CLI.md). `--download-data` obtains
 ProteinGym automatically. ViroGym is not redistributed; obtain it from
-<https://github.com/GSK-AI/viroGym> and place it under `data/ViroGym/` according
-to its upstream terms (see [docs/SETUP.md](docs/SETUP.md)).
+<https://github.com/GSK-AI/viroGym> and copy its upstream `data/` subdirectory
+contents into `data/ViroGym/` (the bootstrap helper's `--virogym-source` option
+handles this) according to its upstream terms (see [docs/SETUP.md](docs/SETUP.md)).
 
 ## Repository layout
 

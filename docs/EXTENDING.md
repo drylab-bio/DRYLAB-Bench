@@ -24,8 +24,9 @@ ViroGym raw DMS data; obtain those from their upstream projects:
 
 - ProteinGym (MIT): <https://github.com/OATML-Markslab/ProteinGym>
 - ViroGym (no explicit upstream license): <https://github.com/GSK-AI/viroGym>;
-  clone into `data/ViroGym/` (expected layout `data/ViroGym/DMS/benchmark.csv`
-  plus `data/ViroGym/DMS/cleaned_benchmark/*.csv`).
+  copy the upstream `data/` subdirectory contents into `data/ViroGym/`
+  (expected layout `data/ViroGym/DMS/benchmark.csv` plus
+  `data/ViroGym/DMS/cleaned_benchmark/*.csv`).
 
 ## 2. Add the DMS assay
 

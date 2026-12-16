@@ -66,14 +66,20 @@ python -m drylab_bench.download_datasets --data-dir ./data
 ViroGym is distributed at <https://github.com/GSK-AI/viroGym>. Its upstream
 repository does not carry an explicit redistribution license, so it is not
 redistributed in the gated bundle. Review the upstream terms, then obtain it
-and place it under `data/ViroGym/`:
+and place the upstream `data/` subdirectory contents under `data/ViroGym/`:
 
 ```bash
-git clone https://github.com/GSK-AI/viroGym data/ViroGym
-# or, with an existing checkout/archive:
+# recommended: the bootstrap helper copies the upstream data/ subdirectory
 python scripts/bootstrap_assets.py --profile runtime --download-data \
     --virogym-source https://github.com/GSK-AI/viroGym --yes
+
+# or manually: the upstream repo keeps DMS/ under data/
+git clone https://github.com/GSK-AI/viroGym /tmp/viroGym
+cp -R /tmp/viroGym/data/. data/ViroGym/
 ```
+
+`--virogym-source` also accepts a local directory: pass the upstream repo root
+or its `data/` subdirectory.
 
 Expected layout (do not move or restructure files under `data/ViroGym/`):
 
@@ -99,7 +105,7 @@ with:
 
 ```bash
 python scripts/bootstrap_assets.py --profile runtime \
-  --install-evidence evidence/bt_evidence/bt_evidence_2026-11-20.tar.gz --yes
+  --evidence evidence/bt_evidence/bt_evidence_2026-11-20.tar.gz --yes
 ```
 
 The bundle includes Swiss-Prot/MMseqs, GFF annotations, ProteinMPNN structure
@@ -126,8 +132,9 @@ See [BDT.md](BDT.md) and [BDT_LEAKAGE.md](BDT_LEAKAGE.md).
 python scripts/download_insilico_models.py
 ```
 
-This fetches the ESM checkpoints and EVE TP53 predictions from their upstream
-sources. Review the upstream terms before use.
+This downloads the ESM-1v 5 seeds into `data/insilico/esm1v_models/`, fetches
+the EVE TP53 predictions into `data/insilico/EVE_TP53_predictions.csv`, and
+pre-downloads ESM-2 into the HF cache. Review the upstream terms before use.
 
 ### MMseqs2
 

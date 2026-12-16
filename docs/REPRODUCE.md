@@ -34,7 +34,7 @@ built wheel under `dist/`. Run commands from the bundle root so the CLI finds
 
 ```bash
 python scripts/bootstrap_assets.py --profile runtime \
-  --install-evidence evidence/bt_evidence/bt_evidence_2026-11-20.tar.gz --yes
+  --evidence evidence/bt_evidence/bt_evidence_2026-11-20.tar.gz --yes
 ```
 
 ### Recompute sources (for custom scenarios)
