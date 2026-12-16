@@ -82,9 +82,9 @@ AlphaMissense/UniProt FASTA) has its own notice:
 - Source: https://github.com/raghavagps/toxinpred3
 - License: **GPL-3.0**
 - The exported `toxinpred3_trees.npz` contains a derived representation of the
-  GPL-licensed model. It is not included in the public bundle. Users who need
-  the toxin tool must obtain/install ToxinPred3 under its GPL terms and export
-  the trees locally (see `docs/SETUP.md`).
+  GPL-licensed model. It is not included in the public bundle. The benchmark's
+  toxin tool requires it, so users must obtain/install ToxinPred3 under its
+  GPL terms and export the trees locally (see `docs/SETUP.md`).
 
 ### ESM-1v / ESM-2 model weights
 

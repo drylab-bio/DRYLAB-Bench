@@ -32,6 +32,11 @@ python -m pip install dist/drylab_bench-1.0.0-py3-none-any.whl
 
 Run commands from the bundle root so the CLI can find `configs/`.
 
+`environment.yml` installs the neural stack required by `sequence_plm` and the
+evaluator's ESM-2 component (`torch>=2.13.0`, `transformers>=4.48.0,<5.0.0`).
+Keep `transformers<5`: 5.x removes `EsmForMaskedLM` and preflight reports a
+FAIL.
+
 Requirements: Python 3.10+, at least 16 GB RAM for the full tool stack, and
 enough disk for ProteinGym, ViroGym, ESM weights, and the evidence bundle.
 
@@ -162,13 +167,14 @@ The script prints the exact `export` line. Rebuilding the database from
 Swiss-Prot FASTA is only part of the recompute profile; see
 [RECOMPUTE.md](RECOMPUTE.md).
 
-### ToxinPred3 (optional, GPL-3.0)
+### ToxinPred3 (required, GPL-3.0)
 
-The derived tree file is not redistributed. If you need the toxin tool,
-obtain ToxinPred3 under its GPL terms and export the trees locally:
+The main benchmark requires the toxin tool, so the derived tree file is
+required (it is not redistributed in the bundle). Obtain ToxinPred3 under its
+GPL terms and export the trees locally after accepting them:
 
 ```bash
-bash scripts/install_toxinpred3.sh
+bash scripts/install_toxinpred3.sh --accept-gpl
 ```
 
 ### FoldX (optional, commercial/academic license)
@@ -184,8 +190,11 @@ python scripts/preflight.py --preset benchmark --provider default \
   --models <model-id> --strict
 ```
 
-`FAIL` blocks a run; `WARN` is reported but does not block unless `--strict`
-is used. The report is written under `runs/benchmark/_preflight/`.
+`FAIL` blocks a run; `WARN` is reported. `--strict` also fails on actionable
+warnings; expected degradation warnings (partial structure/phenotype/GFF
+coverage, optional FoldX, uncalibrated insilico cache) are marked degradable
+and do not block strict. The report is written under
+`runs/benchmark/_preflight/`.
 
 To check only the provider configuration (no large data):
 
@@ -241,5 +250,5 @@ see [EXTENDING.md](EXTENDING.md).
   disk and set `DRYLAB_MMSEQS_DB`.
 - **Missing FoldX**: the phenotype tool degrades to precomputed tables; this
   is expected.
-- **No `EsmForMaskedLM`**: use a compatible `transformers` version; the
-  sequence-PLM tool reports degraded status in preflight.
+- **No `EsmForMaskedLM`**: install `transformers<5` (already pinned in
+  `environment.yml`); 5.x removes the class and preflight reports a FAIL.

@@ -41,14 +41,18 @@ Checks include:
 - optional endpoint probes (`--probe-api`, `--probe-chat`,
   `--probe-concurrency 1,2,4`);
 - ProteinGym, ViroGym, biological-tool evidence, MMseqs/Swiss-Prot, ESM-1v;
-- `torch` and `transformers.EsmForMaskedLM` importability;
+- `torch` and `transformers.EsmForMaskedLM` importability (`environment.yml` pins
+  `transformers<5`);
 - a tiny MMseqs `easy-search` for the runtime MSA tool;
-- ESM-2 cache, EVE TP53, ToxinPred3, and FoldX availability;
+- ESM-2 cache, EVE TP53, ToxinPred3 (required), and FoldX availability;
 - per-scenario structure/phenotype/GFF coverage;
 - in-silico calibration cache presence (it is rebuilt when missing).
 
 Reports are written to `runs/benchmark/_preflight/preflight_report.{json,txt}`.
-`FAIL` blocks a run. `WARN` does not block unless `--strict` is used.
+`FAIL` blocks a run. `WARN` does not block. `--strict` also fails on actionable
+warnings; expected degradation warnings (partial structure/phenotype/GFF
+coverage, optional FoldX, uncalibrated insilico cache) are marked degradable
+and do not block strict.
 
 ## Provider probe
 
