@@ -46,11 +46,32 @@ machine; note that `pyproject.toml` also declares `torch>=2.13.0`, so running
 1. remove `torch>=2.13.0` from the pip list in `environment.yml` before
    `conda env create`;
 2. after `conda env create -f environment.yml` and activation, install the
-   CPU-only `torch` wheel from PyPI first (its version must satisfy `>=2.13.0`);
+   CPU-only `torch` first from the official CPU wheel index (the default index
+   resolves to the CUDA build):
+
+   ```bash
+   # pin the CPU version verified for this benchmark (version is 2.13.0; the
+   # CPU marker is in the wheel filename, so do NOT write +cpu)
+   python -m pip install "torch==2.13.0" \
+     --index-url https://download.pytorch.org/whl/cpu
+
+   # or let pip pick the latest version on the official CPU index (2.16.0):
+   python -m pip install "torch>=2.13.0" \
+     --index-url https://download.pytorch.org/whl/cpu
+   ```
+
+   That index serves cp310–cp315 wheels for Linux x64/arm64, macOS, and
+   Windows; pip selects the matching platform automatically. Preview with
+   `python -m pip install "torch==2.13.0" --index-url https://download.pytorch.org/whl/cpu --dry-run`
+   (add `-I` to ignore installed packages); it should print
+   `Would install ... torch-2.13.0`.
 3. then run `python -m pip install -e .` (the installed CPU `torch` satisfies
    `pyproject.toml`, so pip will not reinstall the CUDA build), or use
    `python -m pip install -e . --no-deps` to skip dependency resolution
-   (`environment.yml` already installed everything else).
+   (`environment.yml` already installed everything else). Check that no CUDA
+   build was mixed in: `python -c "import torch; print(torch.__version__)"`
+   should show `2.13.0` (no `+cu*`), and preflight reports `torch` importable
+   with `device: auto` falling back to CPU.
 
 The one-command `python scripts/setup.py` runs `conda env create` +
 `pip install -e .`; no-GPU users should use the manual steps above instead
