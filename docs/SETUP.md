@@ -39,11 +39,23 @@ FAIL. ProteinGym's Parquet shards are read via `pyarrow`, which is included in
 `environment.yml` and `requirements.txt`.
 
 **No-GPU users (Linux):** `conda-forge` resolves `torch` to the CUDA build by
-default (large download and needs GPU drivers). On a CPU-only machine, remove
-`torch` from the pip list in `environment.yml` before `conda env create`, or
-replace it afterwards with the CPU-only build of torch for your platform from
-PyPI. `sequence_plm` / ESM-2 run on CPU (`device: auto` falls back to cpu),
-only slower.
+default (large download and needs GPU drivers). Follow this order on a CPU-only
+machine; note that `pyproject.toml` also declares `torch>=2.13.0`, so running
+`pip install -e .` before a torch is present will pull the CUDA build back:
+
+1. remove `torch>=2.13.0` from the pip list in `environment.yml` before
+   `conda env create`;
+2. after `conda env create -f environment.yml` and activation, install the
+   CPU-only `torch` wheel from PyPI first (its version must satisfy `>=2.13.0`);
+3. then run `python -m pip install -e .` (the installed CPU `torch` satisfies
+   `pyproject.toml`, so pip will not reinstall the CUDA build), or use
+   `python -m pip install -e . --no-deps` to skip dependency resolution
+   (`environment.yml` already installed everything else).
+
+The one-command `python scripts/setup.py` runs `conda env create` +
+`pip install -e .`; no-GPU users should use the manual steps above instead
+(then run `python scripts/setup.py --data-only` for data). `sequence_plm` /
+ESM-2 run on CPU (`device: auto` falls back to cpu), only slower.
 
 Requirements: Python 3.10+, at least 16 GB RAM for the full tool stack, and
 enough disk for ProteinGym, ViroGym, ESM weights, and the evidence bundle.

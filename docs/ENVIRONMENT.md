@@ -44,9 +44,11 @@ Checks include:
   (every seed must have weights plus config/tokenizer files; an empty directory
   no longer passes);
 - `torch` and `transformers.EsmForMaskedLM` importability (`environment.yml` pins
-  `transformers<5`); no-GPU users on Linux can skip or replace the default CUDA
-  build of `torch` with a CPU-only wheel (`device: auto` falls back to cpu; see
-  SETUP.md);
+  `transformers<5`); no-GPU users on Linux should remove `torch` from
+  `environment.yml`, install the CPU-only wheel first, and only then run
+  `pip install -e .` (or add `--no-deps`) so `pyproject.toml`'s
+  `torch>=2.13.0` does not pull the CUDA build back (`device: auto` falls back
+  to cpu; see SETUP.md);
 - a tiny MMseqs `easy-search` for the runtime MSA tool;
 - ESM-2 cache, EVE TP53, ToxinPred3 (required), and FoldX availability;
 - per-scenario structure/phenotype/GFF coverage;
