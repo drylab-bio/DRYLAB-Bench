@@ -38,10 +38,13 @@ Keep `transformers<5`: 5.x removes `EsmForMaskedLM` and preflight reports a
 FAIL. ProteinGym's Parquet shards are read via `pyarrow`, which is included in
 `environment.yml` and `requirements.txt`.
 
-**No-GPU users (Linux):** `conda-forge` resolves `torch` to the CUDA build by
-default (large download and needs GPU drivers). Follow this order on a CPU-only
-machine; note that `pyproject.toml` also declares `torch>=2.13.0`, so running
-`pip install -e .` before a torch is present will pull the CUDA build back:
+**No-GPU users (Linux):** `torch` is in the `pip:` section of
+`environment.yml` and is resolved by the pip index (PyPI), not by conda-forge
+(conda-forge's linux-64 repodata does not ship torch). The default pip index
+resolves it to the CUDA build on Linux (large download and needs GPU drivers).
+Follow this order on a CPU-only machine; note that `pyproject.toml` also
+declares `torch>=2.13.0`, so running `pip install -e .` before a torch is
+present will pull the CUDA build back:
 
 1. remove `torch>=2.13.0` from the pip list in `environment.yml` before
    `conda env create`;
@@ -181,7 +184,20 @@ python scripts/download_insilico_models.py
 
 This downloads the ESM-1v 5 seeds into `data/insilico/esm1v_models/`, fetches
 the EVE TP53 predictions into `data/insilico/EVE_TP53_predictions.csv`, and
-pre-downloads ESM-2 into the HF cache. Review the upstream terms before use.
+downloads ESM-2 into `data/insilico/esm2_t33_650M_UR50D/` (loaded offline by the
+evaluator).  The canonical HF model namespace is now
+`biohub/esm2_t33_650M_UR50D` (the old `facebook/esm2_t33_650M_UR50D` is a 307
+redirect). Review the upstream terms before use.
+
+Slow networks should use the parallel segmented transfer (HTTP Range chunks +
+resume + per-file LFS SHA256 verification; default 8 workers, 8 MB chunks —
+5–10x faster and does not stall like the single-stream Xet path):
+
+```bash
+python scripts/download_insilico_models.py --workers 8 --chunk-size-mb 8
+python scripts/download_insilico_models.py --dry-run   # plan only
+python scripts/download_insilico_models.py --transport xet   # old Xet fallback
+```
 
 ### MMseqs2
 
@@ -193,6 +209,11 @@ runtime profile. Install the MMseqs2 binary only:
 python scripts/install_mmseqs.py
 # or place a static build under .tools/mmseqs/
 ```
+
+By default the installer pins GitHub release `20-ae60e` (built from commit
+`ae60ef6`; the Linux AVX2 archive is SHA256-verified), instead of the mutable
+`mmseqs.com/latest/` endpoint, so reruns are reproducible. Pass
+`--release latest` only when you explicitly want the unpinned latest build.
 
 The `evolution_msa` tool reads `./data/bt_evidence/sprotDB` by default, or
 `$DRYLAB_MMSEQS_DB` when set. On shared filesystems, MMseqs may fail with

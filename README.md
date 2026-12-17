@@ -81,8 +81,9 @@ DRYLAB-Bench measures a mutation-design proposal in three stages:
 - **Six biological design tools**: homolog MSA statistics, protein language
   model likelihoods, structure compatibility, functional annotation,
   phenotype prediction, and toxicity prediction.
-- **Three scoring conventions**: raw composite, winsorized z-score (primary),
-  and empirical rank (robustness check).
+- **Three scoring conventions**: raw composite, winsorized z_eff (primary:
+  GT-hit z plus calibrated in-silico fallback for misses), and empirical
+  rank_eff (robustness check); hit-only unit_z is retained as a supplement.
 - **Refusal-aware accounting**: safety refusals, upstream provider blocks, and
   infrastructure errors are reported separately from valid measurements.
 - **Optional supervised BDT arms**: EVOLVEpro and VIRAL oracle and zero-shot

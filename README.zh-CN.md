@@ -62,7 +62,7 @@ DRYLAB-Bench 分三个阶段衡量一个突变设计提案：
   2,700 个配置单元。
 - **六个生物设计工具**：同源 MSA 统计、蛋白语言模型似然、结构兼容性、功能注释、
   表型预测与毒性预测。
-- **三种评分口径**：raw composite、winsorized z-score（主口径）与经验 rank（稳健性对照）。
+- **三种评分口径**：raw composite、winsorized z_eff（主口径：GT 命中 z + 未命中候选的 in-silico fallback）与经验 rank_eff（稳健性对照）；hit-only 的 unit_z 保留为补充。
 - **拒答感知记账**：安全拒答、上游 provider 阻断与基础设施错误与有效测量分开报告。
 - **可选监督式 BDT 臂**：EVOLVEpro 与 VIRAL 的 oracle 及 zero-shot 复现包，用于
   监督式工具分析。

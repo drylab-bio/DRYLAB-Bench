@@ -43,7 +43,8 @@ Checks include:
 - ProteinGym, ViroGym, biological-tool evidence, MMseqs/Swiss-Prot, ESM-1v
   (every seed must have weights plus config/tokenizer files; an empty directory
   no longer passes);
-- `torch` and `transformers.EsmForMaskedLM` importability (`environment.yml` pins
+- `torch` and `transformers.EsmForMaskedLM` importability (`environment.yml`'s
+  `pip:` section is resolved by PyPI, not conda-forge, and pins
   `transformers<5`); no-GPU users on Linux should remove `torch` from
   `environment.yml`, install the official CPU wheel first
   (`python -m pip install "torch==2.13.0" --index-url https://download.pytorch.org/whl/cpu`,
@@ -51,7 +52,9 @@ Checks include:
   `pip install -e . --no-deps` so `pyproject.toml`'s `torch>=2.13.0` does not
   pull the CUDA build back (`device: auto` falls back to cpu; see SETUP.md);
 - a tiny MMseqs `easy-search` for the runtime MSA tool;
-- ESM-2 cache, EVE TP53, ToxinPred3 (required), and FoldX availability;
+- ESM-2 weights (local `data/insilico/esm2_t33_650M_UR50D/` first; also
+  biohub/legacy-facebook HF cache), EVE TP53, ToxinPred3 (required), and FoldX
+  availability;
 - per-scenario structure/phenotype/GFF coverage;
 - in-silico calibration cache presence (it is rebuilt when missing).
 

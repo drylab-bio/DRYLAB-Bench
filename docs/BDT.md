@@ -155,7 +155,7 @@ valid label source:
   "labels_confirmed_non_gt": true,
   "label_source": "orthogonal assay, not the benchmark GT",
   "artifact": "model.pkl",
-  "embedding_model": "facebook/esm2_t33_650M_UR50D",
+  "embedding_model": "biohub/esm2_t33_650M_UR50D",
   "tool_version": "evolvepro"
 }
 ```
