@@ -66,15 +66,18 @@ present will pull the CUDA build back:
    That index serves cp310–cp315 wheels for Linux x64/arm64, macOS, and
    Windows; pip selects the matching platform automatically. Preview with
    `python -m pip install "torch==2.13.0" --index-url https://download.pytorch.org/whl/cpu --dry-run`
-   (add `-I` to ignore installed packages); it should print
-   `Would install ... torch-2.13.0`.
+   (add `-I` to ignore installed packages): pip may print
+   `Would install ... torch-2.13.0+cpu` — the `+cpu` is the CPU wheel's local
+   version suffix; keep the requirement itself as `torch==2.13.0` (**do not
+   write `+cpu` in the requirement**).
 3. then run `python -m pip install -e .` (the installed CPU `torch` satisfies
    `pyproject.toml`, so pip will not reinstall the CUDA build), or use
    `python -m pip install -e . --no-deps` to skip dependency resolution
    (`environment.yml` already installed everything else). Check that no CUDA
    build was mixed in: `python -c "import torch; print(torch.__version__)"`
-   should show `2.13.0` (no `+cu*`), and preflight reports `torch` importable
-   with `device: auto` falling back to CPU.
+   should show `2.13.0` or `2.13.0+cpu` (a CPU build), not a `+cu<digits>` CUDA
+   build; preflight reports `torch` importable with `device: auto` falling
+   back to CPU.
 
 The one-command `python scripts/setup.py` runs `conda env create` +
 `pip install -e .`; no-GPU users should use the manual steps above instead
