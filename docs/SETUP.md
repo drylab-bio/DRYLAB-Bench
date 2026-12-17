@@ -35,7 +35,15 @@ Run commands from the bundle root so the CLI can find `configs/`.
 `environment.yml` installs the neural stack required by `sequence_plm` and the
 evaluator's ESM-2 component (`torch>=2.13.0`, `transformers>=4.48.0,<5.0.0`).
 Keep `transformers<5`: 5.x removes `EsmForMaskedLM` and preflight reports a
-FAIL.
+FAIL. ProteinGym's Parquet shards are read via `pyarrow`, which is included in
+`environment.yml` and `requirements.txt`.
+
+**No-GPU users (Linux):** `conda-forge` resolves `torch` to the CUDA build by
+default (large download and needs GPU drivers). On a CPU-only machine, remove
+`torch` from the pip list in `environment.yml` before `conda env create`, or
+replace it afterwards with the CPU-only build of torch for your platform from
+PyPI. `sequence_plm` / ESM-2 run on CPU (`device: auto` falls back to cpu),
+only slower.
 
 Requirements: Python 3.10+, at least 16 GB RAM for the full tool stack, and
 enough disk for ProteinGym, ViroGym, ESM weights, and the evidence bundle.
@@ -84,7 +92,8 @@ cp -R /tmp/viroGym/data/. data/ViroGym/
 ```
 
 `--virogym-source` also accepts a local directory: pass the upstream repo root
-or its `data/` subdirectory.
+or its `data/` subdirectory. Passing `--virogym-source <dir>` on its own (without
+`--download-data`) installs only ViroGym.
 
 Expected layout (do not move or restructure files under `data/ViroGym/`):
 

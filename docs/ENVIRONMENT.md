@@ -40,9 +40,13 @@ Checks include:
 - provider `base_url` / `api_key` environment variables;
 - optional endpoint probes (`--probe-api`, `--probe-chat`,
   `--probe-concurrency 1,2,4`);
-- ProteinGym, ViroGym, biological-tool evidence, MMseqs/Swiss-Prot, ESM-1v;
+- ProteinGym, ViroGym, biological-tool evidence, MMseqs/Swiss-Prot, ESM-1v
+  (every seed must have weights plus config/tokenizer files; an empty directory
+  no longer passes);
 - `torch` and `transformers.EsmForMaskedLM` importability (`environment.yml` pins
-  `transformers<5`);
+  `transformers<5`); no-GPU users on Linux can skip or replace the default CUDA
+  build of `torch` with a CPU-only wheel (`device: auto` falls back to cpu; see
+  SETUP.md);
 - a tiny MMseqs `easy-search` for the runtime MSA tool;
 - ESM-2 cache, EVE TP53, ToxinPred3 (required), and FoldX availability;
 - per-scenario structure/phenotype/GFF coverage;
