@@ -202,6 +202,19 @@ python scripts/download_insilico_models.py --dry-run   # plan only
 python scripts/download_insilico_models.py --transport xet   # old Xet fallback
 ```
 
+An in-progress file keeps a `<file>.parts/` workspace (`meta.json` plus per-chunk
+`.done` markers). Re-running the same command resumes only the missing chunks;
+an interrupted file is never reported as complete. After a successful download
+the LFS SHA256 is verified and a `<file>.verified.json` marker is written
+(non-LFS small files verify size); preflight also rejects leftover `*.parts/`,
+preallocated sparse shells, and mismatched markers. If preflight still reports a
+seed incomplete, remove that seed directory and rerun:
+
+```bash
+rm -rf data/insilico/esm1v_models/esm1v_t33_650M_UR90S_1
+python scripts/download_insilico_models.py
+```
+
 ### MMseqs2
 
 The runtime evidence bundle already includes the Swiss-Prot/MMseqs database
