@@ -199,8 +199,14 @@ resume + per-file LFS SHA256 verification; default 8 workers, 8 MB chunks —
 ```bash
 python scripts/download_insilico_models.py --workers 8 --chunk-size-mb 8
 python scripts/download_insilico_models.py --dry-run   # plan only
+python scripts/download_insilico_models.py --verify-existing  # explicit full re-hash
 python scripts/download_insilico_models.py --transport xet   # old Xet fallback
 ```
+
+By default a rerun trusts an existing `<file>.verified.json` marker (avoiding a
+2.6 GB rehash every time). Add `--verify-existing` to ignore markers and
+re-verify the full LFS SHA256; non-LFS small files are verified against the
+Hub tree's `blob_id` (git-sha1).
 
 An in-progress file keeps a `<file>.parts/` workspace (`meta.json` plus per-chunk
 `.done` markers). Re-running the same command resumes only the missing chunks;
